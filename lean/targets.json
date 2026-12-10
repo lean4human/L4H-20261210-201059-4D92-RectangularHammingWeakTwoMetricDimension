@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-201059-4D92-RectangularHammingWeakTwoMetricDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the weak two-metric dimension of the Cartesian product $K_n\\square K_m$ for all integers $4\\le n<m<2n-2$. Specifically, establish the exact value $\\operatorname{wdim}_2(K_n\\square K_m)=\\min\\!\\left\\{\\left\\lceil 2(n+m)/3\\right\\rceil,\\,2n-2\\right\\}$.",
+          "title": "Exact weak two-metric dimension of rectangular Hamming graphs below the equality threshold",
+          "value": "The formula completes the table below the equality threshold and identifies when covering both coordinate sets or leaving a row empty gives the smaller landmark set."
+        },
+        "zh": {
+          "statement": "对满足 $4\\le n<m<2n-2$ 的所有整数 $n,m$，确定完全图笛卡尔积 $K_n\\square K_m$ 的弱二度量维数。求证其精确值为 $\\operatorname{wdim}_2(K_n\\square K_m)=\\min\\!\\left\\{\\left\\lceil 2(n+m)/3\\right\\rceil,\\,2n-2\\right\\}$。",
+          "title": "等式阈值以下矩形汉明图的弱二度量维数",
+          "value": "该公式补全了等式阈值以下的取值，并指出在何种参数范围内，覆盖两组坐标或保留一个空行能得到更小的分辨集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aryan Kumar"
+        ],
+        "locator": "§7, Further questions, p. 18, first sentence, on the remaining rectangular $k=2$ values below $m=2n-2$. See also §1, p. 2, and Theorem 2.10, p. 6.",
+        "path": "README.md",
+        "prior_credit": "Kumar identifies the remaining range and proves in Theorem 2.10 that $\\operatorname{wdim}_2=m$ at and above $m=2n-2$, with lower bound $m+1$ below that threshold. The later Trureturing formalization proves the exact minimum throughout the open rectangular range. The exact formula in this statement comes from that formalization.",
+        "revision": "7f7b12775c528457d28233356005ab38608935e9",
+        "sha256": "0956bdd5dc14585a745ba2b87723c112e5e93e51b90737019864438e0418971a"
+      },
+      "state": "preparing",
+      "target_digest": "5a89a1165c09ff1aad87c9d502206a49a66d0a9f564536632bbecea788ff50bd"
+    }
+  }
 }
