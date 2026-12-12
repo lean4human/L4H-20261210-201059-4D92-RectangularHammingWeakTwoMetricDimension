@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $K_r$ is the complete graph on $r$ vertices. The product has vertex set $\\{0,\\ldots,n-1\\}\\times\\{0,\\ldots,m-1\\}$. The distance $d(x,y)$ is the number of coordinates in which $x$ and $y$ differ.",
+      "id": "product-distance",
+      "lean_fragment": "def rectangularHammingDist {n m : ℕ} (x y : Fin n × Fin m) : ℕ :=\n  (if x.1 ≠ y.1 then 1 else 0) + (if x.2 ≠ y.2 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set of vertices $S$ is weak two-resolving if $\\sum_{w\\in S}|d(x,w)-d(y,w)|\\ge 2$ for every pair of distinct vertices $x,y$.",
+      "id": "separation",
+      "lean_fragment": "def rectangularHammingDelta {n m : ℕ} (S : Finset (Fin n × Fin m))\n    (x y : Fin n × Fin m) : ℕ :=\n  ∑ w ∈ S, Nat.dist (rectangularHammingDist x w) (rectangularHammingDist y w)\n\ndef rectangularHammingIsWeakResolving {n m : ℕ} (k : ℕ)\n    (S : Finset (Fin n × Fin m)) : Prop :=\n  ∀ x y : Fin n × Fin m, x ≠ y → k ≤ rectangularHammingDelta S x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weak two-metric dimension $\\operatorname{wdim}_2$ is the least cardinality of such a set.",
+      "id": "minimum-cardinality",
+      "lean_fragment": "noncomputable def rectangularHammingWdim (n m k : ℕ) : ℕ :=\n  sInf {c : ℕ | ∃ S : Finset (Fin n × Fin m), rectangularHammingIsWeakResolving k S ∧ S.card = c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the weak two-metric dimension of the Cartesian product $K_n\\square K_m$ for all integers $4\\le n<m<2n-2$.",
+      "id": "parameter-range",
+      "lean_fragment": "∀ n m : ℕ, 4 ≤ n → n < m → m < 2 * n - 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Specifically, establish the exact value $\\operatorname{wdim}_2(K_n\\square K_m)=\\min\\!\\left\\{\\left\\lceil 2(n+m)/3\\right\\rceil,\\,2n-2\\right\\}$.",
+      "id": "exact-value",
+      "lean_fragment": "rectangularHammingWdim n m 2 = min ((2 * (n + m) + 2) / 3) (2 * n - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-95fce5c501129e895b4840a4cb5c46d8d2de5b20",
+  "reading": {
+    "en": {
+      "contribution": "The exact dimension is the smaller of two numbers. The first is two thirds of the sum of the factor orders rounded up. The second is twice the smaller order minus two. The proof gives an attainable value and bounds every weak two-resolving set from below.",
+      "credit": "Aryan Kumar states the exact-value question in section seven and proves the equality threshold and a lower bound in theorem two point ten. The fixed Trureturing theorem supplies the exact formula. Fernández and coauthors studied the preceding rectangular cases and proposed an equality range.",
+      "motivation": "Kumar determined when the weak two-metric dimension equals the larger factor order and asked for the exact dimensions of the strictly rectangular products below that threshold.",
+      "statement": "Determine the weak two-metric dimension of the Cartesian product $K_n\\square K_m$ for all integers $4\\le n<m<2n-2$. Specifically, establish the exact value $\\operatorname{wdim}_2(K_n\\square K_m)=\\min\\!\\left\\{\\left\\lceil 2(n+m)/3\\right\\rceil,\\,2n-2\\right\\}$.",
+      "title": "Exact weak two-metric dimension of rectangular Hamming graphs below the equality threshold"
+    },
+    "zh": {
+      "contribution": "精确维数是两个数中的较小者。第一项是两阶之和的三分之二向上取整，第二项是较小阶的两倍减二。固定证明给出达到该值的构造，并对每个弱二分辨集证明相应的下界。",
+      "credit": "阿里扬·库马尔在第七节提出该区间的精确求值问题，并在定理二点十证明等式阈值和下界。精确公式由 Trureturing 的固定定理给出。费尔南德斯及合作者较早研究了矩形情形，并提出过等式成立的区间。",
+      "motivation": "库马尔确定了弱二度量维数等于较大阶的阈值，并询问严格低于该阈值的各个严格矩形积的精确维数。",
+      "statement": "对满足 $4\\le n<m<2n-2$ 的所有整数 $n,m$，确定完全图笛卡尔积 $K_n\\square K_m$ 的弱二度量维数。求证其精确值为 $\\operatorname{wdim}_2(K_n\\square K_m)=\\min\\!\\left\\{\\left\\lceil 2(n+m)/3\\right\\rceil,\\,2n-2\\right\\}$。",
+      "title": "等式阈值以下矩形汉明图的弱二度量维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-201059-4D92-RectangularHammingWeakTwoMetricDimension",
+  "review_scope": {
+    "boundary_cases": "Exchanging factors accounts for the other ordering of a rectangular product. Squares and the already solved equality threshold are excluded by strict inequalities.",
+    "correspondence": {
+      "conclusion": "The minimum of the two displayed numerical expressions is the dimension for each admissible product. The fixed proof supplies a matching lower bound and attainment.",
+      "correspondence": "The finite index product, coordinate inequalities, natural absolute difference, finite sum, and infimum over realizable cardinalities implement the graph and its dimension. The natural quotient expresses the stated ceiling.",
+      "definitions": "The Cartesian graph distance counts differing coordinates. Weak resolution sums the absolute distance differences over landmarks and compares that sum to two for every distinct pair. The dimension is the least feasible cardinality.",
+      "hypotheses": "The two orders are integral and presented in increasing order. The larger order is strictly below twice the smaller order minus two, which makes the smaller order at least four.",
+      "reviewer": "site-review-dXOQSp7rHfZobxoLYFhMyE5sS70WZK1A-NJ2IyrOD6I",
+      "scope": "The registered equality answers the first question of section seven. The remaining hypercube values and the sharp nonbinary stabilization threshold appear as independent questions later in that section.",
+      "source_statement": "The opening sentence of section seven on page eighteen asks for the remaining rectangular weak two-metric dimensions below the equality threshold. The introduction identifies the same unresolved range."
+    },
+    "dependencies": "The target builds its definitions from Mathlib. The exact-value answer and the full-set feasibility lemma are documented in the fixed Trureturing sources.",
+    "domains": "The orders are natural numbers, vertices are pairs of finite indices, and landmark candidates are finite sets of vertices.",
+    "nonvacuity": "Orders four and five satisfy the range. The full vertex set weakly two-resolves every such product, so a least feasible natural cardinality exists.",
+    "preparer": "site-publication-95fce5c501129e895b4840a4cb5c46d8d2de5b20",
+    "reviewer": "site-review-dXOQSp7rHfZobxoLYFhMyE5sS70WZK1A-NJ2IyrOD6I",
+    "source_sha256": "b4f14b599d0f27ebb53b2506aa09d016c608141dfe6ba627c9cc279a36e970c3",
+    "target_digest": "5a89a1165c09ff1aad87c9d502206a49a66d0a9f564536632bbecea788ff50bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aryan Kumar"
+    ],
+    "locator": "Section Seven, Further questions, page eighteen, opening sentence. Kumar asks for the remaining weak two-metric dimensions of rectangular products below the equality threshold. The threshold is twice the smaller order minus two. See also Section One on page two and Theorem Two point Ten on page six.",
+    "path": "README.md",
+    "prior_credit": "Aryan Kumar states the remaining exact-value question in Section Seven. In Theorem Two point Ten he proves that the weak two-metric dimension equals the larger order at and above the equality threshold. It is at least one more than the larger order in the remaining strictly rectangular range. The fixed Trureturing theorem proves the complete exact formula in the registered statement.",
+    "revision": "95fce5c501129e895b4840a4cb5c46d8d2de5b20",
+    "sha256": "b4f14b599d0f27ebb53b2506aa09d016c608141dfe6ba627c9cc279a36e970c3"
+  },
+  "source_digest": "b4f14b599d0f27ebb53b2506aa09d016c608141dfe6ba627c9cc279a36e970c3",
+  "sources": {
+    "README.md": {
+      "sha256": "b4f14b599d0f27ebb53b2506aa09d016c608141dfe6ba627c9cc279a36e970c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Dist\nimport Mathlib.Order.Lattice.Nat\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\nimport Mathlib.Order.ConditionallyCompleteLattice.Basic\n\nopen Finset\n\ndef rectangularHammingDist {n m : ℕ} (x y : Fin n × Fin m) : ℕ :=\n  (if x.1 ≠ y.1 then 1 else 0) + (if x.2 ≠ y.2 then 1 else 0)\n\ndef rectangularHammingDelta {n m : ℕ} (S : Finset (Fin n × Fin m))\n    (x y : Fin n × Fin m) : ℕ :=\n  ∑ w ∈ S, Nat.dist (rectangularHammingDist x w) (rectangularHammingDist y w)\n\ndef rectangularHammingIsWeakResolving {n m : ℕ} (k : ℕ)\n    (S : Finset (Fin n × Fin m)) : Prop :=\n  ∀ x y : Fin n × Fin m, x ≠ y → k ≤ rectangularHammingDelta S x y\n\nnoncomputable def rectangularHammingWdim (n m k : ℕ) : ℕ :=\n  sInf {c : ℕ | ∃ S : Finset (Fin n × Fin m), rectangularHammingIsWeakResolving k S ∧ S.card = c}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m : ℕ, 4 ≤ n → n < m → m < 2 * n - 2 →\n    rectangularHammingWdim n m 2 = min ((2 * (n + m) + 2) / 3) (2 * n - 2)\n",
+    "state": "preparing",
+    "target_digest": "5a89a1165c09ff1aad87c9d502206a49a66d0a9f564536632bbecea788ff50bd"
+  },
+  "target_id": "proposition"
+}
