@@ -16,23 +16,23 @@
         "en": {
           "statement": "Determine the weak two-metric dimension of the Cartesian product $K_n\\square K_m$ for all integers $4\\le n<m<2n-2$. Specifically, establish the exact value $\\operatorname{wdim}_2(K_n\\square K_m)=\\min\\!\\left\\{\\left\\lceil 2(n+m)/3\\right\\rceil,\\,2n-2\\right\\}$.",
           "title": "Exact weak two-metric dimension of rectangular Hamming graphs below the equality threshold",
-          "value": "The formula completes the table below the equality threshold and identifies when covering both coordinate sets or leaving a row empty gives the smaller landmark set."
+          "value": "The formula determines the weak two-metric dimension throughout the strictly rectangular range below the equality threshold. A landmark set that meets every row and column attains the rounded-up term. The construction with one empty row attains the same minimum when the larger order is one or two below the threshold and uses more landmarks elsewhere in the range."
         },
         "zh": {
           "statement": "对满足 $4\\le n<m<2n-2$ 的所有整数 $n,m$，确定完全图笛卡尔积 $K_n\\square K_m$ 的弱二度量维数。求证其精确值为 $\\operatorname{wdim}_2(K_n\\square K_m)=\\min\\!\\left\\{\\left\\lceil 2(n+m)/3\\right\\rceil,\\,2n-2\\right\\}$。",
           "title": "等式阈值以下矩形汉明图的弱二度量维数",
-          "value": "该公式补全了等式阈值以下的取值，并指出在何种参数范围内，覆盖两组坐标或保留一个空行能得到更小的分辨集。"
+          "value": "该公式给出了等式阈值以下整个严格矩形区间的弱二度量维数。覆盖所有行和列的分辨集达到向上取整项。当较大的阶比阈值小一或小二时，留一个空行的构造同样达到最小基数。其余情形中，该构造使用更多标志点。"
         }
       },
       "source": {
         "authors": [
           "Aryan Kumar"
         ],
-        "locator": "§7, Further questions, p. 18, first sentence, on the remaining rectangular $k=2$ values below $m=2n-2$. See also §1, p. 2, and Theorem 2.10, p. 6.",
+        "locator": "Section Seven, Further questions, page eighteen, opening sentence. Kumar asks for the remaining weak two-metric dimensions of rectangular products below the equality threshold. The threshold is twice the smaller order minus two. See also Section One on page two and Theorem Two point Ten on page six.",
         "path": "README.md",
-        "prior_credit": "Kumar identifies the remaining range and proves in Theorem 2.10 that $\\operatorname{wdim}_2=m$ at and above $m=2n-2$, with lower bound $m+1$ below that threshold. The later Trureturing formalization proves the exact minimum throughout the open rectangular range. The exact formula in this statement comes from that formalization.",
-        "revision": "7f7b12775c528457d28233356005ab38608935e9",
-        "sha256": "0956bdd5dc14585a745ba2b87723c112e5e93e51b90737019864438e0418971a"
+        "prior_credit": "Aryan Kumar states the remaining exact-value question in Section Seven. In Theorem Two point Ten he proves that the weak two-metric dimension equals the larger order at and above the equality threshold. It is at least one more than the larger order in the remaining strictly rectangular range. The fixed Trureturing theorem proves the complete exact formula in the registered statement.",
+        "revision": "95fce5c501129e895b4840a4cb5c46d8d2de5b20",
+        "sha256": "b4f14b599d0f27ebb53b2506aa09d016c608141dfe6ba627c9cc279a36e970c3"
       },
       "state": "preparing",
       "target_digest": "5a89a1165c09ff1aad87c9d502206a49a66d0a9f564536632bbecea788ff50bd"
