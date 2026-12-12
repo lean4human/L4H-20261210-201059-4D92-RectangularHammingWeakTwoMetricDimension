@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal vertices have distance zero. A change in one coordinate gives one, and changes in both give two.",
+      "clause": "product-distance",
+      "conclusion": "The resulting natural distance is exactly the graph distance on the Cartesian product described in sections one and two.",
+      "definitions": "The two finite index types supply exactly the two complete graph vertex sets. The two indicators sum the coordinate changes along a shortest product path.",
+      "dependencies": "The distance uses finite index types, decidable coordinate inequality, and ordinary natural number addition.",
+      "hypotheses": "The order constraints make both factor graphs nonempty. Each factor is complete, so changing one coordinate to a different value requires one edge.",
+      "nonvacuity": "The admissible orders four and five yield a nonempty vertex product with pairs exhibiting each distance.",
+      "quantifiers": "For every admissible pair of orders, both distance arguments range over the entire product of the two vertex sets.",
+      "scope_and_credit": "Kumar uses the standard coordinate distance in the definition and setup of the same two-factor Cartesian product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertex pairs are outside the test, while both adjacent and nonadjacent distinct pairs fall under the same condition.",
+      "clause": "separation",
+      "conclusion": "The resulting condition says the distance difference sum is at least two, exactly the weak two-resolving condition.",
+      "definitions": "Natural distance of two natural numbers is their absolute difference. The finite set sum therefore adds the full magnitude from each landmark.",
+      "dependencies": "This clause uses the coordinate distance and the finite sum over a set, together with absolute difference on natural numbers.",
+      "hypotheses": "The two arguments must be distinct. The general definition is instantiated at threshold two in the registered dimension.",
+      "nonvacuity": "In the full vertex set the two endpoints provide two separate contributions of at least one, so the threshold is feasible.",
+      "quantifiers": "For each candidate landmark set, the condition ranges over every ordered pair of distinct vertices. The sum ranges once over every selected landmark.",
+      "scope_and_credit": "The condition specializes the weak resolving definition recalled in Kumar’s introduction to the parameter in his remaining-range question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admitted orders yield distinct vertex pairs. Taking the infimum over realizable cardinalities retains the requirement of actual attainment.",
+      "clause": "minimum-cardinality",
+      "conclusion": "The feasible cardinalities form a nonempty set of natural numbers. Its infimum is its attained least cardinality.",
+      "definitions": "A finite set of vertices has its ordinary cardinality. The expression takes the natural infimum over exactly those cardinalities that occur.",
+      "dependencies": "This clause uses the weak resolving predicate, finite set cardinality, and the order on natural numbers.",
+      "hypotheses": "The target fixes the weak resolving threshold at two. The full vertex set realizes a feasible cardinality for that threshold.",
+      "nonvacuity": "The contribution of each endpoint of a distinct pair proves feasibility for the full vertex set and excludes reliance on an empty infimum.",
+      "quantifiers": "For each possible cardinality, the set in the infimum contains it exactly when some resolving landmark set realizes it.",
+      "scope_and_credit": "The definition matches the minimum in Kumar’s introduction and provides the dimension whose exact value is requested.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Square products are excluded by the strict order. The threshold itself and every larger order are covered by Kumar’s equality theorem.",
+      "clause": "parameter-range",
+      "conclusion": "Every strictly rectangular product below the threshold therefore appears in the target in one ordering of the factors.",
+      "definitions": "The first order is the smaller factor order after exchanging the two Cartesian factors, an isometry of the product.",
+      "dependencies": "Factor exchange preserves coordinate distances, separation, and feasible cardinalities. On the admitted domain natural subtraction gives the ordinary threshold.",
+      "hypotheses": "The larger order is strictly above the smaller one and strictly below twice the smaller order minus two. Together these require the smaller order to be at least four.",
+      "nonvacuity": "The smaller order four and larger order five satisfy every hypothesis and give a concrete instance of the target.",
+      "quantifiers": "The target universally quantifies over both natural orders and applies the three stated inequalities to each pair.",
+      "scope_and_credit": "Section Seven identifies the remaining range, Section One restates it, and Theorem Two point Ten identifies its upper boundary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an order one or two below the threshold, both terms of the minimum coincide. At smaller admissible orders the rounded-up term is strictly smaller.",
+      "clause": "exact-value",
+      "conclusion": "The claimed value is an equality. The fixed theorem provides upper bounds by realizable sets and a matching lower bound for every resolving set.",
+      "definitions": "Natural division of twice the sum of the orders plus two by three encodes the ceiling of twice the sum divided by three. The minimum is taken with the displayed threshold.",
+      "dependencies": "The derived value uses the already matched dimension definition, natural division, and minimum. The fixed upstream theorem proves the resulting claim.",
+      "hypotheses": "The graph orders lie in the strictly rectangular range below the threshold. The three inequalities are exactly the hypotheses of the fixed exact-value result.",
+      "nonvacuity": "At orders four and five both displayed terms equal six, and the fixed theorem proves a realizing set and the lower bound there as well.",
+      "quantifiers": "The displayed equality applies to every pair of orders satisfying the preceding hypotheses, with the weak resolving threshold fixed at two.",
+      "scope_and_credit": "Kumar asks for the exact values in this range. The explicit answer in the registered sentence is credited to the fixed Trureturing theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fa06100ac080652eb692a886a8d0ed5e6c95ba9f204ebf24986d2687e5ebf363",
+  "repository": "lean4human/L4H-20261210-201059-4D92-RectangularHammingWeakTwoMetricDimension",
+  "reviewer_operation": "site-review-dXOQSp7rHfZobxoLYFhMyE5sS70WZK1A-NJ2IyrOD6I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the Cartesian product and its coordinate distance, the separation requirement for all distinct vertex pairs at weak parameter two, the attained minimal cardinality, all strict rectangular orders below the equality threshold, and the explicit exact value. The first sentence of Kumar’s section seven and the preceding theorem fix the range. The fixed Trureturing claim and result supply the value and its proof. The later sentences on hypercubes and nonbinary stabilization pose independent questions.",
+  "source_digest": "b4f14b599d0f27ebb53b2506aa09d016c608141dfe6ba627c9cc279a36e970c3",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该公式给出了等式阈值以下整个严格矩形区间的弱二度量维数。覆盖所有行和列的分辨集达到向上取整项。当较大的阶比阈值小一或小二时，留一个空行的构造同样达到最小基数。其余情形中，该构造使用更多标志点。"
         }
       },
+      "review": {
+        "boundary_cases": "Exchanging factors accounts for the other ordering of a rectangular product. Squares and the already solved equality threshold are excluded by strict inequalities.",
+        "correspondence": {
+          "conclusion": "The minimum of the two displayed numerical expressions is the dimension for each admissible product. The fixed proof supplies a matching lower bound and attainment.",
+          "correspondence": "The finite index product, coordinate inequalities, natural absolute difference, finite sum, and infimum over realizable cardinalities implement the graph and its dimension. The natural quotient expresses the stated ceiling.",
+          "definitions": "The Cartesian graph distance counts differing coordinates. Weak resolution sums the absolute distance differences over landmarks and compares that sum to two for every distinct pair. The dimension is the least feasible cardinality.",
+          "hypotheses": "The two orders are integral and presented in increasing order. The larger order is strictly below twice the smaller order minus two, which makes the smaller order at least four.",
+          "reviewer": "site-review-dXOQSp7rHfZobxoLYFhMyE5sS70WZK1A-NJ2IyrOD6I",
+          "scope": "The registered equality answers the first question of section seven. The remaining hypercube values and the sharp nonbinary stabilization threshold appear as independent questions later in that section.",
+          "source_statement": "The opening sentence of section seven on page eighteen asks for the remaining rectangular weak two-metric dimensions below the equality threshold. The introduction identifies the same unresolved range."
+        },
+        "dependencies": "The target builds its definitions from Mathlib. The exact-value answer and the full-set feasibility lemma are documented in the fixed Trureturing sources.",
+        "domains": "The orders are natural numbers, vertices are pairs of finite indices, and landmark candidates are finite sets of vertices.",
+        "evidence": {
+          "audit_sha256": "2b3bf66cc4a2848d4c1f170c56c7d9c92eab47a4c6c37c36b0caa7617cb46490",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fa06100ac080652eb692a886a8d0ed5e6c95ba9f204ebf24986d2687e5ebf363"
+        },
+        "nonvacuity": "Orders four and five satisfy the range. The full vertex set weakly two-resolves every such product, so a least feasible natural cardinality exists.",
+        "preparer": "site-publication-95fce5c501129e895b4840a4cb5c46d8d2de5b20",
+        "reviewer": "site-review-dXOQSp7rHfZobxoLYFhMyE5sS70WZK1A-NJ2IyrOD6I",
+        "source_sha256": "b4f14b599d0f27ebb53b2506aa09d016c608141dfe6ba627c9cc279a36e970c3",
+        "target_digest": "5a89a1165c09ff1aad87c9d502206a49a66d0a9f564536632bbecea788ff50bd"
+      },
       "source": {
         "authors": [
           "Aryan Kumar"
@@ -34,7 +58,7 @@
         "revision": "95fce5c501129e895b4840a4cb5c46d8d2de5b20",
         "sha256": "b4f14b599d0f27ebb53b2506aa09d016c608141dfe6ba627c9cc279a36e970c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a89a1165c09ff1aad87c9d502206a49a66d0a9f564536632bbecea788ff50bd"
     }
   }
